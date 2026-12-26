@@ -24,6 +24,7 @@ import org.dromara.streamquery.stream.core.optional.Opp;
 import org.dromara.streamquery.stream.core.reflect.ReflectHelper;
 
 import java.io.Serializable;
+import java.util.Locale;
 import java.util.Map;
 import java.util.Objects;
 import java.util.function.BiConsumer;
@@ -67,7 +68,7 @@ public class BeanHelper {
     if (originProperty == null) {
       throw new UnsupportedOperationException(getterOrSetter + " is not getter or setter");
     }
-    return originProperty.substring(0, 1).toLowerCase() + originProperty.substring(1);
+    return originProperty.substring(0, 1).toLowerCase(Locale.ROOT) + originProperty.substring(1);
   }
 
   /**
@@ -108,7 +109,7 @@ public class BeanHelper {
    * @return setter名
    */
   public static String getSetterName(String propertyName) {
-    return SETTER_PREFIX + propertyName.substring(0, 1).toUpperCase() + propertyName.substring(1);
+    return SETTER_PREFIX + propertyName.substring(0, 1).toUpperCase(Locale.ROOT) + propertyName.substring(1);
   }
 
   /**
@@ -118,7 +119,7 @@ public class BeanHelper {
    * @return getter名
    */
   public static String getGetterName(String propertyName) {
-    return GETTER_PREFIX + propertyName.substring(0, 1).toUpperCase() + propertyName.substring(1);
+    return GETTER_PREFIX + propertyName.substring(0, 1).toUpperCase(Locale.ROOT) + propertyName.substring(1);
   }
 
   /**
